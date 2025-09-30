@@ -42,4 +42,17 @@ urlRouter.get('/list', async (_req: Request, res: Response) => {
     return res.json(items);
 });
 
+urlRouter.delete('/:id', async (req: Request, res: Response) => {
+    const { id } = req.params;
+    try {
+        const deleted = await UrlModel.findByIdAndDelete(id).exec();
+        if (!deleted) {
+            return res.status(404).json({ error: 'Not found' });
+        }
+        return res.json({ ok: true });
+    } catch (e) {
+        return res.status(400).json({ error: 'Invalid id' });
+    }
+});
+
 
